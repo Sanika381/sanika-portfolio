@@ -1,42 +1,1163 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* GLOBAL */
+
+.portfolio {
+  min-height: 100vh;
+  color: var(--black);
+  background: linear-gradient(180deg,
+      var(--bg-top) 0%,
+      #ebe7d9 45%,
+      var(--bg-bottom) 100%);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* PRELOADER */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,
+      var(--bg-top),
+      var(--bg-bottom));
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.preloader-label,
+.preloader-footer {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+}
+
+.age-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(110px, 23vw, 240px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--black);
+  font-variant-numeric: tabular-nums;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 90px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-logo {
+  background: white;
+  border-radius: 50px;
+  padding: 13px 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nav-logo span {
+  font-size: 12px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a,
+.nav-availability {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.5px;
+}
+
+.nav-availability {
+  background: white;
+  padding: 14px 22px;
+  border-radius: 40px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 8% 100px;
+  overflow: hidden;
+}
+
+.hero-content {
+  width: 100%;
+  position: relative;
+  z-index: 3;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.hero-eyebrow {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.hero-eyebrow span {
+  color: var(--black);
+}
+
+.hero-heading h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 7vw, 105px);
+  line-height: 0.99;
+  font-weight: 700;
+  letter-spacing: -5px;
+  color: var(--black);
+}
+
+.accent-heading {
+  color: var(--teal);
+}
+
+.hero-bottom {
+  margin: 35px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-bottom p {
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero-bottom a {
+  background: var(--black);
+  color: white;
+  padding: 16px 25px;
+  border-radius: 40px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* FLOATING TECHNOLOGY TILES */
+
+.floating-tech-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.floating-tech {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+}
+
+.tech-node {
+  top: 12%;
+  left: 10%;
+}
+
+.tech-next {
+  top: 12%;
+  right: 12%;
+  background: #ffffff;
+}
+
+.tech-react {
+  bottom: 15%;
+  right: 10%;
+}
+
+.tech-postgres {
+  bottom: 13%;
+  left: 12%;
+}
+
+.tech-mongo {
+  top: 50%;
+  right: 4%;
+  width: 75px;
+  height: 75px;
+  font-size: 35px;
+}
+
+/* HERO FOOTER */
+
+.hero-index {
+  position: absolute;
+  bottom: 25px;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  z-index: 4;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 75px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: calc(100svh - 75px);
+    padding: 60px 6% 100px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(38px, 10vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .hero-eyebrow {
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+
+  .hero-bottom p {
+    font-size: 14px;
+  }
+
+  .floating-tech {
+    width: 58px;
+    height: 58px;
+    font-size: 27px;
+    border-radius: 18px;
+  }
+
+  .tech-node {
+    top: 7%;
+    left: 5%;
+  }
+
+  .tech-next {
+    top: 8%;
+    right: 5%;
+  }
+
+  .tech-react {
+    bottom: 12%;
+    right: 5%;
+  }
+
+  .tech-postgres {
+    bottom: 12%;
+    left: 5%;
+  }
+
+  .tech-mongo {
+    top: 65%;
+    right: 5%;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  background: rgba(255, 255, 255, 0.72);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 450px;
+  height: 330px;
+  left: -140px;
+  top: 15%;
+  border-radius: 44% 56% 63% 37% / 45% 35% 65% 55%;
+  transform: rotate(-18deg);
+}
+
+.hero::after {
+  width: 390px;
+  height: 310px;
+  right: -100px;
+  bottom: 10%;
+  border-radius: 60% 40% 38% 62% / 48% 58% 42% 52%;
+  transform: rotate(20deg);
+}
+
+.hero-content {
+  z-index: 3;
+}
+
+@media (max-width: 768px) {
+  .hero::before {
+    width: 220px;
+    height: 180px;
+  }
+
+  .hero::after {
+    width: 190px;
+    height: 160px;
   }
 }
 
-.card {
-  padding: 2em;
+.tech-graphql {
+  top: 45%;
+  left: 5%;
+  width: 85px;
+  height: 85px;
+  font-size: 38px;
 }
 
-.read-the-docs {
-  color: #888;
+.tech-langchain {
+  top: 65%;
+  left: 35%;
+  width: 90px;
+  height: 90px;
+  font-size: 40px;
+}
+
+@media (max-width: 768px) {
+  .tech-graphql {
+    top: 48%;
+    left: 3%;
+  }
+
+  .tech-langchain {
+    top: 76%;
+    left: 36%;
+  }
+}
+
+
+
+/* =====================================
+   EXPERIENCE — CAREER JOURNEY
+===================================== */
+
+.experience-section {
+  position: relative;
+  min-height: 190vh;
+  padding: 100px 8% 80px;
+  background: #E5E4DB;
+  color: #171717;
+  overflow: clip;
+}
+
+.experience-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto 65px;
+}
+
+.experience-heading-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #77766E;
+  margin-bottom: 30px;
+}
+
+.experience-heading-label span:first-child {
+  color: #003440;
+}
+
+.experience-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1;
+  letter-spacing: -4px;
+  margin: 0;
+}
+
+.experience-heading h2 span {
+  color: #003440;
+}
+
+.experience-heading>p {
+  color: #77766E;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+/* =====================================
+   STICKY BACKGROUND WORD
+===================================== */
+
+.experience-background-word {
+  position: sticky;
+  top: 28vh;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  text-align: center;
+  white-space: nowrap;
+
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(130px, 23vw, 340px);
+  line-height: 1;
+
+  color: #003440;
+  opacity: 0.15;
+
+  transform: rotate(-7deg);
+  filter: blur(1px);
+}
+
+/* =====================================
+   EXPERIENCE CARD CONTAINER
+===================================== */
+
+.experience-cards {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+/* =====================================
+   EXPERIENCE CARD
+===================================== */
+
+.experience-card {
+  position: sticky;
+  top: 18vh;
+
+  width: min(440px, 88vw);
+  min-height: 530px;
+
+  margin: 0 auto 100px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #F8F7F1;
+  color: #171717;
+
+  border-radius: 8px;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+
+  box-shadow:
+    0 20px 50px rgba(23, 23, 23, 0.10);
+}
+
+/* =====================================
+   CARD HEADER
+===================================== */
+
+.experience-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.15);
+}
+
+.experience-number {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #003440;
+}
+
+.experience-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #77766E;
+}
+
+.experience-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #77766E;
+}
+
+.experience-status.current i {
+  background: #39845C;
+  box-shadow: 0 0 8px rgba(57, 132, 92, 0.5);
+}
+
+.experience-status.completed i {
+  background: #003440;
+}
+
+.experience-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  background: #E5E4DB;
+  color: #003440;
+
+  transition: 0.3s ease;
+}
+
+.experience-arrow:hover {
+  background: #003440;
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+/* =====================================
+   CARD CONTENT
+===================================== */
+
+.experience-card-content {
+  padding: 28px 0;
+  flex: 1;
+}
+
+.experience-company-label,
+.experience-description-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #77766E;
+}
+
+.experience-company-label svg,
+.experience-description-label svg {
+  color: #003440;
+  font-size: 14px;
+}
+
+.experience-company {
+  display: block;
+  margin-top: 13px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: #003440;
+}
+
+.experience-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+
+  margin: 12px 0 18px;
+}
+
+.experience-duration {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #77766E;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.experience-duration svg {
+  color: #003440;
+}
+
+.experience-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(23, 23, 23, 0.15);
+  margin: 25px 0;
+}
+
+.experience-description {
+  color: #66665F;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 13px 0 25px;
+}
+
+.experience-tech-heading {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #77766E;
+  margin-bottom: 14px;
+}
+
+/* =====================================
+   TECHNOLOGY TAGS
+===================================== */
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experience-technologies span {
+  padding: 8px 12px;
+
+  border: 1px solid rgba(0, 52, 64, 0.15);
+  border-radius: 3px;
+
+  background: rgba(0, 52, 64, 0.045);
+  color: #003440;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  transition: 0.25s ease;
+}
+
+.experience-technologies span:hover {
+  background: #003440;
+  color: #fff;
+}
+
+/* =====================================
+   CARD FOOTER
+===================================== */
+
+.experience-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-top: 16px;
+  border-top: 1px solid rgba(23, 23, 23, 0.15);
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #77766E;
+}
+
+/* =====================================
+   SCROLL NOTE
+===================================== */
+
+.experience-scroll-note {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 20px;
+
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #003440;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 80px 6% 50px;
+    min-height: 160vh;
+  }
+
+  .experience-heading {
+    margin-bottom: 50px;
+  }
+
+  .experience-heading-label {
+    font-size: 8px;
+  }
+
+  .experience-heading h2 {
+    font-size: clamp(38px, 10vw, 58px);
+    letter-spacing: -2px;
+  }
+
+  .experience-background-word {
+    top: 30vh;
+    font-size: 24vw;
+  }
+
+  .experience-card {
+    width: 100%;
+    min-height: 500px;
+    padding: 20px;
+    top: 12vh;
+    margin-bottom: 70px;
+  }
+
+  .experience-card h3 {
+    font-size: 29px;
+  }
+
+  .experience-technologies span {
+    font-size: 9px;
+  }
+
+  .experience-card-footer {
+    font-size: 8px;
+  }
+}
+
+
+
+
+/* =====================================
+   ABOUT — SYSTEM PROFILE
+===================================== */
+
+.about-section {
+  position: relative;
+  padding: 110px 8% 55px;
+  background: #E5E4DB;
+  color: #171717;
+  overflow: hidden;
+}
+
+.about-container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   SECTION LABEL
+===================================== */
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #77766E;
+  margin-bottom: 65px;
+}
+
+.about-label span:first-child {
+  color: #003440;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.about-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.about-status i {
+  width: 7px;
+  height: 7px;
+  background: #39845C;
+  border-radius: 50%;
+  box-shadow: 0 0 9px rgba(57, 132, 92, 0.5);
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.about-heading {
+  margin-bottom: 75px;
+}
+
+.about-heading-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #77766E;
+  margin-bottom: 25px;
+}
+
+.about-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(65px, 10vw, 135px);
+  line-height: 0.85;
+  letter-spacing: -8px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.about-heading h2 span {
+  color: #003440;
+  font-weight: 700;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+/* =====================================
+   IMAGE PANEL
+===================================== */
+
+.about-image-wrapper {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+  border-radius: 48% 48% 8px 8px;
+  background: #F0E8D2;
+  isolation: isolate;
+}
+
+.about-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.about-image-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+.about-image-number {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 2;
+  padding: 9px 13px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #003440;
+  border-radius: 20px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.about-image-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.about-image-caption svg {
+  font-size: 20px;
+  color: #003440;
+}
+
+.about-image-coordinate {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* =====================================
+   PROFILE INFORMATION
+===================================== */
+
+.about-text {
+  max-width: 560px;
+}
+
+.about-intro-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #003440;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.about-intro-label svg {
+  font-size: 17px;
+}
+
+.about-greeting {
+  font-family: "Great Vibes", cursive;
+  font-size: 42px;
+  color: #003440;
+  margin-bottom: 18px;
+}
+
+.about-text h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 0 0 25px;
+}
+
+.about-text h3 span {
+  color: #77766E;
+}
+
+.about-description {
+  color: #66665F;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 480px;
+  white-space: pre-line;
+}
+
+/* =====================================
+   PROFILE DETAILS
+===================================== */
+
+.about-profile-details {
+  margin-top: 35px;
+  border-top: 1px solid rgba(23, 23, 23, 0.16);
+}
+
+.about-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.16);
+}
+
+.about-detail-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 52, 64, 0.07);
+  color: #003440;
+  border-radius: 50%;
+  font-size: 16px;
+}
+
+.about-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.about-detail-info span {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #77766E;
+}
+
+.about-detail-info strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-detail-number {
+  margin-left: auto;
+  font-family: monospace;
+  font-size: 10px;
+  color: #99978D;
+}
+
+/* =====================================
+   HIGHLIGHTS
+===================================== */
+
+.about-highlights {
+  display: flex;
+  gap: 65px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(23, 23, 23, 0.2);
+}
+
+.about-highlights div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-highlights strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px;
+  font-weight: 600;
+}
+
+.about-highlights span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #77766E;
+}
+
+/* =====================================
+   FOOTER IDENTIFIER
+===================================== */
+
+.about-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 90px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(23, 23, 23, 0.2);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #77766E;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+  .about-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+  }
+
+  .about-image-wrapper {
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 80px 6% 40px;
+  }
+
+  .about-label {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+  }
+
+  .about-status {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 8px;
+  }
+
+  .about-heading {
+    margin-bottom: 50px;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(55px, 12vw, 85px);
+    letter-spacing: -4px;
+  }
+
+  .about-heading-top {
+    font-size: 8px;
+    gap: 10px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-image-wrapper {
+    height: 430px;
+  }
+
+  .about-text {
+    max-width: 100%;
+  }
+
+  .about-highlights {
+    gap: 40px;
+  }
+
+  .about-footer {
+    margin-top: 55px;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-image-wrapper {
+    height: 360px;
+  }
+
+  .about-greeting {
+    font-size: 36px;
+  }
+
+  .about-highlights {
+    gap: 30px;
+  }
+
+  .about-highlights strong {
+    font-size: 32px;
+  }
 }
