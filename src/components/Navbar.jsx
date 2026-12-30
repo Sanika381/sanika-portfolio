@@ -9,20 +9,22 @@ export default function Navbar() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.7 }}
         >
-            <a href="#home" className="nav-logo">
+            <a href="#home" className="nav-logo" data-scroll-to data-scroll-to-duration="1.3">
                 SANIKA<span>®</span>
             </a>
 
             <div className="nav-links">
-                <a href="#about">ABOUT</a>
-                <a href="#experience">EXPERIENCE</a>
-                <a href="#projects">PROJECTS</a>
-                <a href="#contact">CONTACT</a>
+                <a href="#about" data-scroll-to data-scroll-to-duration="1.3">ABOUT</a>
+                <a href="#experience" data-scroll-to data-scroll-to-duration="1.3">EXPERIENCE</a>
+                <a href="#projects" data-scroll-to data-scroll-to-duration="1.35">PROJECTS</a>
+                <a href="#contact" data-scroll-to data-scroll-to-duration="1.4">CONTACT</a>
             </div>
 
             <a
                 href="#contact"
                 className="nav-availability"
+                data-scroll-to
+                data-scroll-to-duration="1.4"
             >
                 LET'S TALK ↗
             </a>

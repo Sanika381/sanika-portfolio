@@ -58,7 +58,7 @@ export default function Hero() {
                         experiences and scalable software.
                     </p>
 
-                    <a href="#projects">
+                    <a href="#projects" data-scroll-to data-scroll-to-duration="1.35">
                         EXPLORE MY WORK <span>↗</span>
                     </a>
                 </motion.div>

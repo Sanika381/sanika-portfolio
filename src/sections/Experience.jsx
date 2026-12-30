@@ -16,8 +16,24 @@ import {
 const experiences = [
     {
         number: "01",
+        role: "Software Developer Intern",
+        company: "SharpSuit Pvt Ltd",
+        duration: "JUN 2025 — NOV 2025",
+        type: "INTERNSHIP",
+        status: "COMPLETED",
+        description:
+            "Contributing to software development, backend functionality and application integrations.",
+        technologies: [
+            "Node.js",
+            "TypeScript",
+            "Next.js",
+            "MongoDB",
+        ],
+    },
+    {
+        number: "02",
         role: "Jr. Backend Developer",
-        company: "[Current company name]",
+        company: "SharpSuit Pvt Ltd",
         duration: "DEC 2025 — PRESENT",
         type: "FULL-TIME",
         status: "CURRENT",
@@ -28,26 +44,12 @@ const experiences = [
             "TypeScript",
             "PostgreSQL",
             "Sequelize",
-            "AWS",
-            "Redis",
-        ],
-    },
-    {
-        number: "02",
-        role: "Software Developer Intern",
-        company: "SharpSuit Pvt Ltd",
-        duration: "JUN 2025 — NOV 2025",
-        type: "INTERNSHIP",
-        status: "COMPLETED",
-        description:
-            "Contributing to software development, backend functionality and application integrations.",
-        technologies: [
-            "Node.js",
-            "JavaScript",
             "Express.js",
-            "Database",
+            "RAG",
+            "Langchain ecosystem"
         ],
     },
+
 ];
 
 function ExperienceCard({ experience, index }) {
